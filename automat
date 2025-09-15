@@ -1,0 +1,115 @@
+import java.util.Arrays;
+import java.util.Random;
+import java.util.Scanner;
+
+public class automat {
+    static int symboly1;
+    static int symboly2;
+    static int symboly3;
+    static String symbo1;
+    static String symbo2;
+    static String symbo3;
+    static int budget = 100;
+    static int sazka;
+    static int aaaa =2;
+    static int bbbb;
+    static boolean chce_točit = true;
+    public static void main(String[] args) {
+        System.out.println("vytej v automatu");
+        System.out.println("vaš zustatek = " + budget);
+        while (chce_točit== true) {
+            System.out.println("kolik chcete vsadit");
+            Scanner scanner = new Scanner(System.in);
+            sazka = scanner.nextInt();
+            if (budget < sazka){
+                System.out.println("progemblil jsi vše co jsi mněl");
+                chce_točit= false;
+                break;
+
+            }
+            budget= budget - sazka;
+
+            Random random = new Random();
+            symboly1 = random.nextInt(1, 5);
+
+            symboly2 = random.nextInt(1, 5);
+
+            symboly3 = random.nextInt(1, 5);
+            točka();
+            System.out.println("vaš zustatek = " + budget);
+            System.out.println("chcete točit dal ");
+            String odpověd = scanner.next();
+            if (odpověd.equals("ne")){
+                chce_točit=false;
+                System.out.println("uvidime se přiště");
+            }
+            if (odpověd.equals("ano")) {
+                chce_točit = true;
+            }
+        }
+
+
+    }
+
+    static void točka() {
+        if (symboly1 == 1) {
+            symbo1 = ("🍒");
+        }
+
+        if (symboly1 == 2) {
+            symbo1=("🍉");
+        }
+        if (symboly1 == 3) {
+            symbo1=("🍋");
+        }
+        if (symboly1 == 4) {
+            symbo1=("🔔");
+        }
+        if (symboly1 == 5) {
+            symbo1=("⭐");
+        }
+        if (symboly2 == 1) {
+            symbo2=("🍒");
+        }
+
+        if (symboly2 == 2) {
+            symbo2=("🍉");
+        }
+        if (symboly2 == 3) {
+            symbo2=("🍋");
+        }
+        if (symboly2 == 4) {
+            symbo2=("🔔");
+        }
+        if (symboly2 == 5) {
+            symbo2=("⭐");
+        }
+        if (symboly3 == 1) {
+            symbo3=("🍒");
+        }
+
+        if (symboly3 == 2) {
+            symbo3=("🍉");
+        }
+        if (symboly3 == 3) {
+            symbo3=("🍋");
+        }
+        if (symboly3 == 4) {
+            symbo3=("🔔");
+        }
+        if (symboly3 == 5) {
+            symbo3= ("⭐");
+        }
+        System.out.println(symbo1+symbo2+symbo3);
+        if (symbo3==symbo2){
+            bbbb = 1;
+        }
+        if (symbo1==symbo2){
+            aaaa = 1;
+        }
+        if (aaaa==bbbb){
+            budget = budget + (10*sazka);
+        }
+
+    }
+}
